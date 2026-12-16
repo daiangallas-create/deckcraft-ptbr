@@ -49,6 +49,8 @@ cp "$HERE/Info.plist.in" "$NIGHTLY_WORK/Info.plist.in"
 plutil -lint "$APP/Contents/Info.plist"
 printf 'APPL????' >"$APP/Contents/PkgInfo"
 mac_nightly_check_bundle "$NIGHTLY_WORK/stage" "$VERSION" "$ARCH"
+# Personal build: ad-hoc sign so Gatekeeper offers Open instead of "damaged".
+codesign --force --deep --sign - "$APP"
 
 # No resource forks, extended attributes or ACLs: the Launcher restores none, so nothing may depend on them.
 ditto -c -k --norsrc --noextattr --noacl --keepParent "$APP" "$NIGHTLY_WORK/archive.zip"
