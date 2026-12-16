@@ -75,6 +75,8 @@ jobs:
           } >>"$GITHUB_ENV"
       - name: Build the unsigned Nightly bundle
         env:
+          CRAFT_I18N_DIR: ${{ github.workspace }}/craft-i18n
+          CRAFT_I18N_REQUIRED: "1"
           DECKCRAFT_BUILD_CHANNEL: nightly-v1
           CARGO_TARGET_DIR: ${{ runner.temp }}/nightly-targets
           DIST: ${{ runner.temp }}/nightly-dist
